@@ -49,12 +49,43 @@ markdown_extensions:
 plugins:
   - search:
       lang: zh
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: false
+      languages:
+        - locale: zh
+          name: 中文
+          default: true
+        - locale: en
+          name: English
+          site_name: LitDarkness
+          theme:
+            font:
+              text: Roboto
+            palette:
+              - scheme: default
+                primary: white
+                toggle:
+                  icon: material/weather-night
+                  name: Switch to dark mode
+              - scheme: slate
+                primary: black
+                toggle:
+                  icon: material/weather-sunny
+                  name: Switch to light mode
+          nav:
+            - Home: index.md
+            - Blog:
+                - Posts: blog/index.md
+                - Articles:
+                    - "After the Riemann Hypothesis, Can China’s Open-Weight AI Catch Up?": blog/posts/ai-open-source-after-riemann.md
+                    - Growing Up with AI: blog/posts/zhihu-08.md
 extra_javascript:
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 extra_css:
-  - stylesheets/extra.css
+  - /stylesheets/extra.css
 nav:
-  - Home: index.md
+  - 首页: index.md
   - Blog:
       - 文章列表: blog/index.md
       - 文章:

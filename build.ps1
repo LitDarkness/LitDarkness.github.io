@@ -1,15 +1,34 @@
+param([switch] $PreviewOnly)
+
 $ErrorActionPreference = "Stop"
 
-$repo = Split-Path -Parent $MyInvocation.MyCommand.Path
-Set-Location $repo
+Push-Location $PSScriptRoot
+try {
+    $python = "python"
+    $venvPython = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
+    if (Test-Path -LiteralPath $venvPython) {
+        $python = $venvPython
+    }
 
-mkdocs build --clean --site-dir _site --strict
+    & $python scripts/check_sources.py
+    if ($LASTEXITCODE -ne 0) {
+        throw "Markdown source checks failed."
+    }
 
-New-Item -ItemType Directory -Force -Path "_site\blog\posts" | Out-Null
-Get-ChildItem -LiteralPath "docs\blog\posts" -File |
-    Where-Object { $_.Extension -in ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg" } |
-    Copy-Item -Destination "_site\blog\posts" -Force
-Copy-Item -Path "_site\*" -Destination "." -Recurse -Force
+    & $python -m mkdocs build --clean --site-dir _site --strict
+    if ($LASTEXITCODE -ne 0) {
+        throw "MkDocs build failed."
+    }
 
-Write-Host "Blog site built and synchronized to the repository root."
+    if ($PreviewOnly) {
+        Write-Host "Preview built in _site."
+        return
+    }
+
+    Copy-Item -Path "_site\*" -Destination "." -Recurse -Force
+    Write-Host "Blog site built and synchronized to the repository root."
+}
+finally {
+    Pop-Location
+}
 

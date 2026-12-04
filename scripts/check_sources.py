@@ -20,7 +20,8 @@ for path in sorted(root.glob("*.md")):
         print(f"ODD_DOLLARS: {path}")
         bad = True
 
-    if sum(line.startswith("> 发布于") for line in source.splitlines()) != 1:
+    date_prefix = "> Published " if path.name.endswith(".en.md") else "> 发布于"
+    if sum(line.startswith(date_prefix) for line in source.splitlines()) != 1:
         print(f"DATE_COUNT: {path}")
         bad = True
 
