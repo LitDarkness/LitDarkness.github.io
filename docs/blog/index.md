@@ -2,6 +2,7 @@
 
 数学、计算机和人工智能的笔记与随笔，按发布时间倒序排列。
 
+- [DeepJunqi：一个儿时愿望的实现](posts/deepjunqi.md)
 - [黎曼猜想之后，中国开源 AI 还能追上吗？](posts/ai-open-source-after-riemann.md)
 - [回忆篇：追忆从小到大与 AI 的接触](posts/zhihu-08.md)
 - [谨以此篇，怀念那些古法数学的时光](posts/zhihu-07.md)

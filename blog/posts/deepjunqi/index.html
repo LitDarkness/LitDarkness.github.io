@@ -1,0 +1,1006 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://litdarkness.github.io/blog/posts/deepjunqi/">
+      
+      
+        <link rel="prev" href="../../">
+      
+      
+        <link rel="next" href="../ai-open-source-after-riemann/">
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.21">
+    
+    
+      
+        <title>DeepJunqi：一个儿时愿望的实现 - LitDarkness 的博客</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.2a3383ac.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=华文仿宋:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"华文仿宋";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#deepjunqi" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="LitDarkness 的博客" class="md-header__button md-logo" aria-label="LitDarkness 的博客" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            LitDarkness 的博客
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DeepJunqi：一个儿时愿望的实现
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../en/blog/posts/deepjunqi/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/litdarkness/litdarkness.github.io" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  Blog
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="LitDarkness 的博客" class="md-nav__button md-logo" aria-label="LitDarkness 的博客" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    LitDarkness 的博客
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/litdarkness/litdarkness.github.io" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首页
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Blog
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Blog
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    文章列表
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    文章
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            文章
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    DeepJunqi：一个儿时愿望的实现
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    DeepJunqi：一个儿时愿望的实现
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      缘起
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      收集碎片
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2025" class="md-nav__link">
+    <span class="md-ellipsis">
+      2025 年：最初的尝试
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      每逢假期
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2026-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      2026 年 11 月
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deepjunqi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      DeepJunqi
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      后记
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-open-source-after-riemann/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    黎曼猜想之后，中国开源 AI 还能追上吗？
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zhihu-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    回忆篇：追忆从小到大与 AI 的接触
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zhihu-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    谨以此篇，怀念那些古法数学的时光
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zhihu-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    当每个人都有自己的智囊团
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zhihu-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    关于 Kimi K3 的一点有趣思考
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zhihu-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    罗素公理系统的几个见解
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zhihu-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    区间长度4与整系数多项式的根分布的限制问题
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zhihu-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    关于一道代数不等式的探究
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zhihu-00/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    有限域上的费马大定理与 Schur 定理
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zhihu-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    浅谈指数族
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="deepjunqi">DeepJunqi：一个儿时愿望的实现</h1>
+<blockquote>
+<p>发布于 2026-12-08</p>
+<p>丙午冬日，DeepJunqi 既成，遂与友人开源之。忆昔总角，好军棋而屡北；及 AlphaGo 问世，便有为军棋作 AI 之念。此后十载，未尝忘之，近二年间，时作时辍，而今竟成。颇可笑者，昔日好棋而无力为之，今日既成，却已无对弈之兴。盖所偿者，非今日之愿，乃昔年之愿也。遂记其始末，以志之。</p>
+</blockquote>
+<p>2026 年 12 月 8 日，我们开源了 <a href="https://github.com/JimZhouZZY/DeepJunqi">DeepJunqi</a>，一个基于强化学习的军棋 AI。它包含了双人暗棋和四人暗棋两个版本，我主要负责其中的双人暗棋部分。</p>
+<p>在与测试人员进行的非正式对弈中，它的表现达到了人类水平。</p>
+<p>不过，且不论它的水平如何，对于我个人而言，它意味着一个儿时愿望的实现。因此做文章以纪念。</p>
+<h2 id="_1">缘起</h2>
+<p>我最早接触军棋，大概是在 2013 或 2014 年，刚上小学的时候。</p>
+<p>虽然我小时候颇为喜欢下军棋，但是我的军棋水平实在不怎么样，尤其是在 QQ 军棋上，经常被别人爆杀。那时的我对编程几乎一无所知，不过这个仇倒是记下了。</p>
+<p>2016 年，<a href="https://deepmind.google/research/alphago/">AlphaGo</a> 横空出世。我自然也产生了一个想法：要是军棋也有一个这样的 AI 就好了。不过，即便是当时的我，也能够意识到军棋与围棋之间的一个重要区别：你甚至不知道对方的棋子是什么。显然，这是一个相当棘手的问题。</p>
+<p>后来又有了 <a href="https://deepmind.google/blog/alphazero-shedding-new-light-on-chess-shogi-and-go/">AlphaZero</a>，再后来又有了 <a href="https://deepmind.google/blog/alphastar-grandmaster-level-in-starcraft-ii-using-multi-agent-reinforcement-learning/">AlphaStar</a>。那几年，人工智能在各种游戏中接连取得突破，从围棋、国际象棋、将棋，到星际争霸，似乎每隔一段时间就有令人兴奋的消息。那段时间，游戏 AI 也是一个相当热门的话题。</p>
+<p>我自然也期待着军棋能够迎来这么一天。不过当时的我既没有足够的知识，也没有相应的计算资源，对此自然也无能为力。</p>
+<p>于是，这个想法就被搁置了下来。</p>
+<h2 id="_2">收集碎片</h2>
+<p>后来，我开始学习编程，参加信息学竞赛，也陆陆续续地接触到了各种棋类 AI 的经典算法，例如 Minimax、Alpha-Beta 剪枝等。虽然这些东西与我当时所学的信息学竞赛没有太大的关系，但出于个人兴趣，我还是一直有所关注。</p>
+<p>2022 年底，随着 <a href="https://openai.com/index/chatgpt/">ChatGPT</a> 的发布，新一轮人工智能浪潮开始了。此后的几年，我的兴趣更多地转向了生成式 AI，以及各种各样其他有意思的东西。当然，做一个军棋 AI 的想法倒是一直没有忘记。</p>
+<p>中间还有几个颇为有意思的小插曲。</p>
+<p>例如，<a href="https://lixuannan.github.io/posts/44036">2024 年的 THUWC</a> 有一道工程题，要求选手编写一个重力四子棋的 Bot。比赛提供的材料介绍了从传统搜索到蒙特卡洛树搜索，再到神经网络与强化学习的各种方法。</p>
+<p>此外，我还记得在某次信息学营上，具体是 2023 年的 THUSC，还是 2024 年的 WC，已经记不太清楚了，有人提出了一个问题，大意是如何评价 lxl 关于“深度学习就是 tricks 的堆叠”的说法。（笑）</p>
+<p>在过去的几年里，我也通过各种途径，零零散散地接触到了不少深度学习的知识。现在回想起来，在正式开始这个项目之前的许多年里，我似乎一直在不经意间收集着完成它所需要的“碎片”。</p>
+<p>到了 2025 年 1 月，我对于强化学习已经有了一些把握——至少我自以为如此。我觉得自己所缺少的，似乎只剩下一些具体的技术路线和相关文献了。</p>
+<h2 id="2025">2025 年：最初的尝试</h2>
+<p>（古法编程的最后年代与 AI Coding 的开启）</p>
+<p>2025 年 1 月 20 日，<a href="https://api-docs.deepseek.com/zh-cn/news/news250120/">DeepSeek-R1</a> 发布。</p>
+<p>虽然以今天的眼光来看，那时候的 LLM 能力还相当有限，但是我当时已经非常想借助它来实现一些过去想做却没有做成的事情。</p>
+<p>军棋 AI 自然是其中之一。</p>
+<p>我当时选择参考的方案是 DeepNash（<a href="https://arxiv.org/abs/2206.15378">Mastering the Game of Stratego with Model-Free Multiagent Reinforcement Learning</a>）。DeepMind 早在 2022 年就已经在 Stratego（一种与军棋颇为相似的不完全信息博弈）上取得了相当不错的成果。我或许在当时看过相关的新闻，但直到 2025 年 1 月，我才真正开始关注这项工作。</p>
+<p>那时候，我就隐约感觉 DeepNash 的训练规模有些大，可能很难复现。当然，直到很久以后，我才彻底明白这个规模究竟有多大。同时，深度学习并不是知道几个算法的原理就能够做好的，其中往往包含大量的 implementation tricks。</p>
+<p>我至今还记得在 GitHub 上看到过一个 PPO 的实现，应该是 <a href="https://github.com/Lizhi-sjtu/DRL-code-pytorch">DRL-code-pytorch</a>。作者总结了十个影响 PPO 性能的 tricks，并在<a href="https://2048ai.net/68245b64a5baf817cf4bec16.html">配套文章</a>中通过实验比较了开启和关闭这些 tricks 时的训练效果。当所有 tricks 都被关掉之后，PPO 的表现相当糟糕。</p>
+<p>于是，我在最初的尝试中也尽可能地把这些 tricks 都加了进去。</p>
+<p>值得一提的是，差不多就在 Andrej Karpathy <a href="https://x.com/karpathy/status/1886192184808149383">提出 Vibe Coding 一词</a>的时候，我便已经开始尽可能地借助 LLM 写代码了。</p>
+<p>当然，那时的 Vibe Coding 与今天颇为不同。我还在聊天窗口里使用 DeepSeek-R1：它输出代码，我负责复制粘贴，我们一起讨论到底应该如何实现，然后我再手动检查每一行代码、每一个终局判定。</p>
+<p>我记得当时还因为一个 reward mask 的问题纠结了很久很久。DeepNash 中的 selection 和 move 共用网络，我当时非常纠结这两者之间究竟应该如何分配奖励。还有 buffer 应当如何组织，以及各种各样的实现细节。</p>
+<p>注意到那是高考前的最后一个假期，我自然也没有太多时间可以投入其中。</p>
+<p>时间跳转到高考之后。我终于拥有了一台搭载 RTX 5060 的笔记本电脑。彼时的我颇为乐观，觉得现在连 GPU 都有了，总算能够把这个东西训练出来了。</p>
+<p>事实证明，我还是乐观得太早了。</p>
+<h2 id="_3">每逢假期</h2>
+<p>此后时间兜兜转转，几乎每到一个假期，我都会重新想起这个项目，拿出来折腾一番。不过，每一次尝试似乎都没有取得什么特别大的成果。</p>
+<p>直到大一的寒假，我终于在明棋上取得了不小的突破：</p>
+<p>它终于能够战胜随机策略了。</p>
+<p>至于暗棋，依然不行。</p>
+<p>大一的暑假，我又尝试了另一条技术路线：借助 AI，采用类似 <a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/">AlphaEvolve</a> 的方法，不断地 Evolve Heuristic 算子。这一次倒是取得了相当不错的成果，最终得到了一个颇为强大的明棋 AI。（数不清花了多少 B token）</p>
+<p>我自然也在暗棋上进行了类似的尝试。虽然有所提升，但效果明显没有达到我的预期。</p>
+<p>2026 年 7 月的时候，我还短暂尝试过 Ataraxos（<a href="https://arxiv.org/abs/2511.07312v1">Superhuman AI for Stratego Using Self-Play Reinforcement Learning and Test-Time Search</a>）的方案。不过当时没有将训练规模 scale 上去，因此也没有继续训练了。</p>
+<p>现在想来，截至那个时候，此前所有的训练加起来，大概还不到 1e9 environment steps。</p>
+<p>后来，我又陆陆续续地重启过几次这个项目。明棋总算有了一个比较强的 baseline，常规的 RL 也终于能够正常工作了。</p>
+<p>在此期间，我修复了相当多匪夷所思的 bug，也学到了不少苦涩的教训。例如，learning rate 确实有必要多尝试几个；有时甚至只是修改 learning policy 的更新顺序，都可能带来相当大的区别。</p>
+<p>（当然，现在回过头来看，也许很多问题只是因为没有 scale 上去。）</p>
+<p>真正的转折点发生在 2026 年 11 月。</p>
+<h2 id="2026-11">2026 年 11 月</h2>
+<p>到了 11 月，我终于下定决心认真训练一次明棋。然而，在它取得了不少提升之后，我却又觉得明棋本身没有太大的意思，于是停了下来。</p>
+<p>在我看来，完全信息博弈的技术路线已经相当成熟，剩下的问题在很大程度上是 scaling。相比之下，我倒是更加期待，有一天，不完全信息博弈也能够变得如此成熟。Ataraxos 似乎开了一个不错的头。（这项工作后来也正式发表在 Nature 上，题为 <a href="https://www.nature.com/articles/s41586-026-11036-y">Scalable decision-making for games of imperfect information</a>。）</p>
+<p>就在这个时候，我的朋友兼高中同学 LTY 告诉我，他认识的人竟然也在做军棋 AI。</p>
+<p>我感到非常惊讶，也很高兴。毕竟，军棋在我们这一代人中大概属于零人在意的游戏，我实在没有想到居然还有其他人在做这样的事情。</p>
+<p>不过，来都来了，那就开始训练吧。</p>
+<p>恰好，他们做的是四人军棋，我们做的是两人军棋。双方采用的都是基于 <a href="https://github.com/AtaraxosAI/stratego">Ataraxos 的开源实现</a>魔改的 training pipeline。</p>
+<p>最开始，我们采用的是 warm start，从一个 Heuristic 开始训练。大约 3000 updates 之后，训练出来的模型已经能够打爆原来的 Heuristic，不过随后也进入了平台期。</p>
+<p>这时候，我已经隐约感觉这一次可能要成功了。</p>
+<p>然后，我们开始尝试 cold start。</p>
+<p>最初跑了两个小时，模型的表现依然与随机策略没有什么区别。我做了一些修改，然后就去睡觉了。（那时我其实有一些沮丧）</p>
+<p>第二天一觉醒来，模型对随机策略的胜率已经达到了 80%。</p>
+<p>Cold start 居然成功了。</p>
+<p>此前将近两年的尝试中，我还从来没有在暗棋上做到过这一点。</p>
+<p>此后的训练倒是相当正常。当然，中间也出现过很多很多技术问题，训练也曾多次进入平台期，不过这些问题最后都一一被解决了。在这个 Agentic AI 的时代，解决这些问题已经比过去方便了太多。</p>
+<p>这一次，我们也终于真正将训练规模 scale 了上去。</p>
+<p>在大约二十天的开发与实验周期中，我们累计训练了约 40B env steps。在 8 张 A100 上，训练吞吐量大约能够达到每张 GPU 每秒 1.2e4 env steps。</p>
+<h2 id="deepjunqi_1">DeepJunqi</h2>
+<p>大约 7000 updates 的时候，我开始拿训练出来的模型和人类下棋。虽然还有很多 rough edges，但它的棋力已经大致能够与普通的军棋玩家相比了。</p>
+<p>此后我们继续训练，修复问题，修改算法。到了现在的约 16000 updates，模型的棋力又有了一些提升，不过也逐渐进入了平台期。</p>
+<p>我们之中有几个人是会下军棋的，而模型的表现已经能够与我们的测试者相抗衡。在军棋网站上进行的一些非正式测试中，模型与人类玩家也大致是五五开的样子。</p>
+<p>最终，2026 年 12 月 8 日，我们决定开源 DeepJunqi。</p>
+<p><a href="https://github.com/JimZhouZZY/DeepJunqi">DeepJunqi 项目仓库</a></p>
+<h2 id="_4">后记</h2>
+<p>颇为有趣和遗憾的是，如今的我其实已经不怎么下军棋了。</p>
+<p>甚至在训练成功之后，我发现自己也没有多少动力打开军棋网站，再像小时候那样从中获得那么多乐趣。</p>
+<p>或许，我只是一直记得儿时的那个愿望。</p>
+<p>从 2016 年的 AlphaGo，到今天的 DeepJunqi，已经过去了十年。从最初借助 DeepSeek-R1 尝试实现它，到如今正式开源，也过去了将近两年。</p>
+<p>有时候，人会花很长时间去完成一件自己已经不再需要的事情，仅仅因为曾经的自己真的很想完成它。</p>
+<p>无论如何，当年在 QQ 军棋上记下的那个仇，姑且算是报了。</p>
+<p>2026 年 12 月 8 日。</p>
+<p><strong>P.S.</strong> 颇为有趣的是，项目刚刚开源，就有人告诉我们，他们也做过类似的东西。这颇有一种罕见病调查的感觉。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.top", "navigation.tracking", "navigation.expand", "search.highlight", "search.suggest", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

@@ -2,18 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://litdarkness.github.io/en/</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://litdarkness.github.io/en/blog/</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://litdarkness.github.io/en/blog/posts/ai-open-source-after-riemann/</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://litdarkness.github.io/en/blog/posts/deepjunqi/</loc>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://litdarkness.github.io/en/blog/posts/zhihu-08/</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
 </urlset>
